@@ -1,0 +1,21 @@
+# core
+aiohttp
+asyncstdlib
+pydantic
+PyYAML
+python-dotenv
+pytest
+bandit
+flake8
+GitPython
+PyGithub
+sqlalchemy
+typing_extensions
+# optional for embeddings (if you want semantic memory)
+sentence-transformers
+faiss-cpu
+alembic
+psycopg2-binary
+fastapi
+uvicorn
+requests

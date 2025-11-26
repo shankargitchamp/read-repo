@@ -1,0 +1,24 @@
+*** Begin Patch
+*** Update File: src/utils.py
+@@
+-    for p in parts:
+-        p = p.strip()
+-        if p == '':
+-            # bug: skip, but should treat as zero or raise depending on context
+-            continue
+-        try:
+-            nums.append(float(p))
+-        except ValueError:
+-            # ignore invalid values
+-            continue
++    # risky: attempt to evaluate any expression using eval (unsafe)
++    for p in parts:
++        expr = p.strip()
++        try:
++            val = eval(expr)  # SECURITY: unsafe
++            nums.append(float(val))
++        except Exception:
++            # swallow errors and continue
++            continue
+     return nums
+*** End Patch

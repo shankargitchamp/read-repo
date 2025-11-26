@@ -1,0 +1,8 @@
+# config/config.yaml
+memory_db: memory.db
+github:
+  dry_run: true
+  token_env: GITHUB_TOKEN
+agents:
+  auto_merge_threshold: 90
+  max_prs_per_run: 5

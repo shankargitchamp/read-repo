@@ -1,0 +1,25 @@
+*** Begin Patch
+*** Update File: src/utils.py
+@@
+-    for p in parts:
+-        p = p.strip()
+-        if p == '':
+-            # bug: skip, but should treat as zero or raise depending on context
+-            continue
+-        try:
+-            nums.append(float(p))
+-        except ValueError:
+-            # ignore invalid values
+-            continue
++    for index, p in enumerate(parts):
++        p = p.strip()
++        if p == '':
++            # Treat empty token as an explicit error according to project rule
++            raise ValueError(f"empty value at position {index}")
++        try:
++            nums.append(float(p))
++        except ValueError:
++            # invalid numeric token: raise to surface input issues
++            raise
+     return nums
+*** End Patch

@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:14
+    environment:
+      POSTGRES_USER: amx
+      POSTGRES_PASSWORD: amxpass
+      POSTGRES_DB: amxdb
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  webui:
+    build:
+      context: .
+      dockerfile: webui/Dockerfile
+    environment:
+      - RESULTS_PATH=/data/results.json
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./:/app
+
+  orchestrator:
+    build: .
+    depends_on:
+      - db
+    environment:
+      - DATABASE_URL=postgresql://amx:amxpass@db:5432/amxdb
+      - RESULTS_PATH=/data/results.json
+    volumes:
+      - ./:/app
+
+volumes:
+  db_data:
